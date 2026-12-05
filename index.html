@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Уютная кофейня — ароматный кофе, свежая выпечка и приятная атмосфера.">
+  <title>Зёрна — кофейня</title>
+  <style>
+    :root {
+      --coffee: #4a2d22;
+      --espresso: #2b1b16;
+      --cream: #f7f1e8;
+      --latte: #e7d5c1;
+      --caramel: #bd8054;
+      --muted: #76665b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--espresso); background: var(--cream); font-family: Georgia, 'Times New Roman', serif; }
+    a { color: inherit; text-decoration: none; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:20px 7%; background:var(--cream); }
+    .logo { font-size:28px; font-weight:bold; letter-spacing:1px; color:var(--coffee); }
+    .logo span { color:var(--caramel); }
+    nav { display:flex; gap:28px; font: 14px Arial, sans-serif; }
+    nav a:hover { color:var(--caramel); }
+    .order-link { padding:12px 19px; border-radius:30px; background:var(--coffee); color:white; font: bold 13px Arial,sans-serif; }
+    .hero { min-height:570px; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px; padding:65px 7%; background:linear-gradient(110deg,#f7f1e8 0%,#f7f1e8 52%,#ead9c7 52%,#ead9c7 100%); }
+    .eyebrow { color:var(--caramel); text-transform:uppercase; letter-spacing:3px; font: bold 12px Arial,sans-serif; }
+    h1 { margin:18px 0; max-width:560px; font-size:clamp(48px,6vw,78px); line-height:.98; font-weight:normal; }
+    h1 em { color:var(--caramel); }
+    .hero p { max-width:430px; color:var(--muted); font:16px/1.8 Arial,sans-serif; }
+    .primary { display:inline-block; margin-top:20px; padding:16px 25px; border-radius:30px; background:var(--coffee); color:#fff; font:bold 13px Arial,sans-serif; transition:.2s; }
+    .primary:hover,.order-link:hover { background:var(--caramel); }
+    .hero-art { min-height:390px; display:flex; align-items:center; justify-content:center; position:relative; }
+    .coffee-circle { width:min(390px,85vw); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 50%,#f5e8d8 0 25%,#8d5c40 26% 29%,#f4e4d1 30% 34%,#b77a51 35% 36%,#d4b69a 37% 100%); box-shadow:0 25px 55px #4a2d2225; display:grid; place-items:center; }
+    .cup { width:190px; height:130px; border-radius:12px 12px 55px 55px; background:linear-gradient(100deg,#fff 0%,#eee2d5 65%,#c9b6a4 100%); position:relative; box-shadow:0 16px 22px #4a2d2230; }
+    .cup:before { content:""; position:absolute; width:65px; height:65px; border:13px solid #eee2d5; border-left:0; border-radius:0 50% 50% 0; right:-48px; top:22px; }
+    .cup:after { content:""; position:absolute; left:12px; right:12px; top:-8px; height:20px; border-radius:50%; background:#4a281c; border:5px solid #fff; }
+    .steam { position:absolute; top:65px; color:#fff8; font-size:55px; letter-spacing:12px; transform:rotate(-8deg); }
+    .stamp { position:absolute; right:2%; bottom:7%; background:#fffaf2; border-radius:50%; width:105px; height:105px; display:grid; place-items:center; text-align:center; color:var(--coffee); font: bold 11px/1.5 Arial,sans-serif; transform:rotate(12deg); border:1px solid #d6b99f; }
+    section { padding:85px 7%; }
+    .section-head { text-align:center; max-width:620px; margin:0 auto 42px; }
+    h2 { font-size:clamp(34px,4vw,48px); font-weight:normal; margin:10px 0; }
+    .section-head p { color:var(--muted); font:15px/1.7 Arial,sans-serif; }
+    .menu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1100px; margin:auto; }
+    .menu-card { background:#fffaf4; border-radius:18px; padding:25px; border:1px solid #eadccc; transition:transform .2s,box-shadow .2s; }
+    .menu-card:hover { transform:translateY(-5px); box-shadow:0 16px 30px #4a2d2212; }
+    .drink-icon { width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:#efe0d0; font-size:31px; margin-bottom:18px; }
+    .menu-card h3 { margin:0 0 8px; font-size:23px; font-weight:normal; }
+    .menu-card p { color:var(--muted); font:14px/1.6 Arial,sans-serif; min-height:44px; }
+    .price { color:var(--caramel); font:bold 16px Arial,sans-serif; }
+    .about { background:#ead9c7; display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+    .about-art { min-height:330px; border-radius:22px; background:linear-gradient(145deg,#8b5a40,#3a241c); display:grid; place-items:center; color:#f7e9d8; font-size:100px; box-shadow:0 20px 40px #4a2d2225; }
+    .about p { color:#665247; font:15px/1.9 Arial,sans-serif; }
+    .features { display:flex; gap:28px; flex-wrap:wrap; margin-top:25px; font:13px Arial,sans-serif; color:var(--coffee); }
+    .features span:before { content:"✓"; color:var(--caramel); font-weight:bold; margin-right:8px; }
+    .visit { text-align:center; background:var(--espresso); color:var(--cream); }
+    .visit p { color:#d5c3b4; font:15px/1.8 Arial,sans-serif; }
+    .visit .primary { background:var(--caramel); }
+    footer { display:flex; justify-content:space-between; gap:20px; padding:25px 7%; background:#20140f; color:#cbb9aa; font:12px Arial,sans-serif; }
+    @media(max-width:760px) {
+      .topbar { flex-wrap:wrap; padding:18px 5%; }
+      nav { order:3; width:100%; justify-content:space-between; gap:12px; font-size:12px; }
+      .hero { grid-template-columns:1fr; padding:55px 6%; text-align:center; background:var(--cream); }
+      .hero p { margin:0 auto; }
+      .hero-art { min-height:310px; }
+      .coffee-circle { width:290px; }
+      .stamp { right:5%; bottom:0; }
+      section { padding:65px 6%; }
+      .menu-grid { grid-template-columns:1fr; }
+      .about { grid-template-columns:1fr; }
+      .about-art { min-height:230px; }
+      footer { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#">ЗЁРНА<span>.</span></a>
+    <nav aria-label="Главное меню">
+      <a href="#menu">Меню</a>
+      <a href="#about">О кофейне</a>
+      <a href="#visit">Контакты</a>
+    </nav>
+    <a class="order-link" href="#visit">Заглянуть к нам</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Кофе с душой</div>
+        <h1>Твой маленький<br>повод для <em>счастья</em></h1>
+        <p>Начни день с любимого вкуса. Готовим ароматный кофе, подаём свежую выпечку и создаём атмосферу, в которую хочется возвращаться.</p>
+        <a class="primary" href="#menu">Посмотреть меню</a>
+      </div>
+      <div class="hero-art" aria-label="Иллюстрация чашки кофе">
+        <div class="coffee-circle"><div class="steam">~ ~</div><div class="cup"></div></div>
+        <div class="stamp">СВЕЖАЯ<br>ОБЖАРКА<br>♡ КАЖДЫЙ ДЕНЬ</div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <div class="eyebrow">Наши любимчики</div>
+        <h2>Меню кофейни</h2>
+        <p>Выбирай напиток по настроению — от бодрого эспрессо до нежного латте.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card"><div class="drink-icon">☕</div><h3>Капучино</h3><p>Крепкий эспрессо, бархатное молоко и воздушная пенка.</p><div class="price">от 190 ₽</div></article>
+        <article class="menu-card"><div class="drink-icon">🥛</div><h3>Латте</h3><p>Мягкий кофейный вкус с большим количеством молока.</p><div class="price">от 210 ₽</div></article>
+        <article class="menu-card"><div class="drink-icon">🖤</div><h3>Американо</h3><p>Насыщенный эспрессо, дополненный горячей водой.</p><div class="price">от 160 ₽</div></article>
+        <article class="menu-card"><div class="drink-icon">🍫</div><h3>Раф</h3><p>Нежный сливочный напиток с лёгкой сладостью.</p><div class="price">от 230 ₽</div></article>
+        <article class="menu-card"><div class="drink-icon">🧊</div><h3>Айс-кофе</h3><p>Освежающий холодный кофе со льдом.</p><div class="price">от 220 ₽</div></article>
+        <article class="menu-card"><div class="drink-icon">🥐</div><h3>Круассан</h3><p>Румяная слоёная выпечка к любимому напитку.</p><div class="price">от 150 ₽</div></article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-art" aria-hidden="true">☕</div>
+      <div>
+        <div class="eyebrow">Место, где уютно</div>
+        <h2>Больше, чем просто кофе</h2>
+        <p>«Зёрна» — небольшая кофейня для больших и маленьких пауз. Забегай за кофе по дороге, встречайся с друзьями или просто отдохни в приятной атмосфере.</p>
+        <div class="features"><span>Свежие зёрна</span><span>Выпечка каждый день</span><span>Уютная атмосфера</span></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="eyebrow">Будем рады встрече</div>
+      <h2>Заглядывай на чашечку кофе</h2>
+      <p>Ежедневно: 08:00–21:00<br>Адрес: укажи адрес своей кофейни<br>Телефон: +7 (000) 000-00-00</p>
+      <a class="primary" href="tel:+70000000000">Позвонить нам</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 ЗЁРНА. Кофе с душой.</span>
+    <span>Сделано с любовью и ароматом кофе ☕</span>
+  </footer>
+</body>
+</html>
